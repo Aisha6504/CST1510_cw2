@@ -1,0 +1,126 @@
+from pathlib import Path
+import bcrypt
+
+USERS_FILE = Path(__file__).parent / "DATA" / "users.txt"
+
+
+def hash_password(password):
+    """Hash a password and return it as text."""
+    binary_password = password.encode("utf-8")
+    salt = bcrypt.gensalt()
+    hashed_password = bcrypt.hashpw(binary_password, salt)
+    return hashed_password.decode("utf-8")
+
+
+def is_valid_password(password, hashed_password):
+    """Check whether a password matches a stored hash."""
+    return bcrypt.checkpw(
+        password.encode("utf-8"),
+        hashed_password.encode("utf-8")
+    )
+
+
+def password_meets_requirements(password):
+    """Password must be more than 8 characters and contain a special character."""
+    special_characters = "!@#$%^&*()-_=+[]{}|;:',.<>?/\\"
+
+    if len(password) <= 8:
+        return False
+
+    for char in password:
+        if char in special_characters:
+            return True
+
+    return False
+
+
+def user_exists(username):
+    """Check whether a username already exists."""
+    if not USERS_FILE.exists():
+        return False
+
+    with open(USERS_FILE, "r") as file:
+        for line in file:
+            stored_username, _ = line.strip().split(",", 1)
+
+            if stored_username.lower() == username.lower():
+                return True
+
+    return False
+
+
+def register(username, password):
+    username = username.strip()
+
+    if username == "" or "," in username:
+        print("Username cannot be empty or contain a comma.")
+        return
+
+    if user_exists(username):
+        print("That username is already taken.")
+        return
+
+    if not password_meets_requirements(password):
+        print("Password must be longer than 8 characters and contain a special character.")
+        return
+
+    USERS_FILE.parent.mkdir(exist_ok=True)
+
+    with open(USERS_FILE, "a") as file:
+        hashed_password = hash_password(password)
+        file.write(f"{username},{hashed_password}\n")
+
+    print(f"User {username} registered successfully.")
+
+
+def login(username, password):
+    username = username.strip()
+
+    if not USERS_FILE.exists():
+        print("No users have been registered yet.")
+        return False
+
+    with open(USERS_FILE, "r") as file:
+        for line in file:
+            stored_username, stored_hashed_password = line.strip().split(",", 1)
+
+            if stored_username.lower() == username.lower():
+
+                if is_valid_password(password, stored_hashed_password):
+                    print("Login successful.")
+                    print(f"Welcome, {username}!")
+                    return True
+
+                print("Wrong username or password.")
+                return False
+
+    print("Wrong username or password.")
+    return False
+
+
+if __name__ == "__main__":
+
+    while True:
+        choice = input(
+            "\nDo you want to:\n"
+            "1. Register\n"
+            "2. Login\n"
+            "3. Exit\n> "
+        )
+
+        if choice == "1":
+            username = input("Enter your username: ")
+            password = input("Enter your password: ")
+            register(username, password)
+
+        elif choice == "2":
+            username = input("Enter your username: ")
+            password = input("Enter your password: ")
+            login(username, password)
+
+        elif choice == "3":
+            print("Exiting the program.")
+            break
+
+        else:
+            print("Invalid choice. Please choose 1, 2 or 3.")
