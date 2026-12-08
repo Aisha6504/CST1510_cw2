@@ -1,7 +1,9 @@
 from pathlib import Path
 import bcrypt
+import sqlite3
 
 USERS_FILE = Path(__file__).parent / "DATA" / "users.txt"
+DB_PATH =  Path(__file__).parent / "DATA" / "app.db"
 
 
 def hash_password(password):
@@ -49,7 +51,7 @@ def user_exists(username):
     return False
 
 
-def register(username, password):
+def register(conn,username, password):
     username = username.strip()
 
     if username == "" or "," in username:
@@ -97,30 +99,27 @@ def login(username, password):
     print("Wrong username or password.")
     return False
 
+def connect_db(db_path=DB_PATH):
+    """ Connect to the SQLite database and return the connection."""
+    conn = sqlite3.connect(DB_PATH)
+    return conn
+
+def create_users_table(conn):
+     cursor = conn.cursor()
+     cursor.execute("""CREATE TABLE IF NOT EXISTS user(
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+         username TEXT UNIQUE NOT NULL,
+         password_hash TEXT NOT NULL,
+        )  """)
+     conn.commit()
+
+def add_user_to_db(conn,username,hash_password):
+    cursor =conn.cursor()
+    cursor.execute("INSERT INTO users(username,password_hash)VALUES(?,?)",("Anna29",hash))
+    conn.commit
+    return True,"User added to database."
+
 
 if __name__ == "__main__":
-
-    while True:
-        choice = input(
-            "\nDo you want to:\n"
-            "1. Register\n"
-            "2. Login\n"
-            "3. Exit\n> "
-        )
-
-        if choice == "1":
-            username = input("Enter your username: ")
-            password = input("Enter your password: ")
-            register(username, password)
-
-        elif choice == "2":
-            username = input("Enter your username: ")
-            password = input("Enter your password: ")
-            login(username, password)
-
-        elif choice == "3":
-            print("Exiting the program.")
-            break
-
-        else:
-            print("Invalid choice. Please choose 1, 2 or 3.")
+    conn = connect_db()
+    register_user(conn,"Anna","Password123$")
