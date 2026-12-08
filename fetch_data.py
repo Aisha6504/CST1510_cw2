@@ -48,6 +48,7 @@ def save_data(df, path):
 
 if __name__ == "__main__":
     data = get_data(URL, PARAMS)
+    print(type(data))
     if data is not None:
         table = make_table(data, RECORDS_KEY)
         table = tidy_data(table)
