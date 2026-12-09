@@ -29,15 +29,21 @@ def user_exists(username, path=USERS_FILE):
                 return True
     return False
 
-
-
-
 def register_user(username, password, path=USERS_FILE):
-    """Register a new user by saving their username and hashed password"""
-    hashed_password = generate_hash(password)
-    with open(path, 'a') as f:
-        f.write(f"{username},{hashed_password}\n")
-        return True,f"User {username}registered sccessfully."
+    """Add a new user. Returns (True or False, a message)."""
+    username = username.strip()
+    if username == "" or "," in username:
+        return False, "Username cannot be empty or contain a comma."
+    if user_exists(username, path):
+            return False, "That username is already taken."
+    if len(password) < 8:
+        return False, "Password must be at least 8 characters."
+    path.parent.mkdir(exist_ok=True)
+    with open(path, "a") as file:
+        file.write(f"{username},{generate_hash(password)}\n")
+    return True, "Registered. You can log in now."
+
+
 def login_user(username, password, path=USERS_FILE):
     """Authenticate a user by checking their username and password."""
     with open(path,'r') as f:
