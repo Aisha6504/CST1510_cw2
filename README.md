@@ -1,32 +1,54 @@
-# COVID-19 Data Management and Analysis Application (CST1510 CW2)
+<div align="center">
 
-**Module:** CST1510  
-**University:** Middlesex University  
-**Student:** Aisha Ahmed
+# COVID-19 Data Management and Analysis Application
 
-## Overview
+**A Python and Streamlit web application for ingesting, storing, managing, and exploring country-level COVID-19 data.**
 
-A Python and Streamlit web application for ingesting, storing, managing, and exploring country-level COVID-19 data. The application provides user registration and login with `bcrypt` password hashing, an SQLite database with full CRUD operations, an interactive protected dashboard, automated tests, and a Groq-powered AI chat assistant.
+[![Python](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/built%20with-Streamlit-ff4b4b.svg)](https://streamlit.io/)
 
-## Project Structure
+[Live App](https://aisha-cst1510-cw2.streamlit.app/) · [Demo Video](https://link-to-video)
 
-```text
-CST1510_CW2/
-├── main.py                         # Entry point: user registration and login page
-├── fetch_data.py                   # Fetches and cleans COVID-19 data from disease.sh into DATA/raw.csv
-├── load_data.py                    # Data-loading helper script
-├── requirements.txt                # Python package dependencies
-├── .gitignore                      # Excludes virtual environments, caches, and secrets
-├── app_model/
-│   ├── db.py                       # SQLite connection and table initialization
-│   ├── schema.py                   # Users table schema helper
-│   ├── users.py                    # Password validation, bcrypt hashing, registration, and login
-│   └── records.py                  # CSV loading, CRUD queries, and CovidData class
-├── pages/
-│   ├── 1_Data.py                   # Protected dashboard: filters, metrics, charts, table, and CRUD forms
-│   └── 2_CHAT_AI.py                # AI assistant chat interface using Groq
-├── tests/
-│   └── test_auth_and_records.py    # Automated pytest suite (8 tests)
-└── DATA/
-    ├── raw.csv                     # Cleaned external dataset
-    └── app.db                      # SQLite database
+<img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
+
+</div>
+
+---
+
+## About
+
+This application helps students, analysts, and general users explore global COVID-19 statistics across countries and continents through an interactive web interface. It solves the problem of manually inspecting raw API responses by automatically fetching, cleaning, and storing country-level data in a local SQLite database with full record management and AI-assisted Q&A. The dataset is sourced from the public [disease.sh COVID-19 API](https://disease.sh/).
+
+## Features
+
+- **Secure login** – registration and sign-in with `bcrypt`-hashed passwords and complexity validation
+- **SQLite database** – full CRUD (`Create`, `Read`, `Update`, `Delete`) using parameterised queries
+- **Data page** – continent filters, summary KPI metrics, bar charts, data table, and CRUD controls built with Streamlit
+- **AI chat page** – ask questions about the COVID-19 data using the Groq API
+- **External data** – fetched and cleaned automatically from the `disease.sh` REST API into `DATA/raw.csv` and SQLite
+
+## Tech Stack
+
+| Area | Tools |
+|---|---|
+| Language | Python 3.11+ |
+| Web app | Streamlit |
+| Database | SQLite (`DATA/app.db`) |
+| Security | `bcrypt`, Streamlit secrets (`AI_API_KEY`) |
+| Data | `pandas`, `requests` |
+| AI | Groq API (`groq`) |
+| Testing | `pytest` |
+
+## Getting Started
+
+**Prerequisites:** Python 3.11+ and Git.
+
+```bash
+git clone [https://github.com/Aisha6504/CST1510_cw2.git](https://github.com/Aisha6504/CST1510_cw2.git)
+cd CST1510_cw2
+python -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+python fetch_data.py               # download and clean data into DATA/raw.csv
+python load_data.py                # load cleaned data into SQLite
+streamlit run main.py
