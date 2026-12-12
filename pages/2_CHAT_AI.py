@@ -5,6 +5,10 @@ st.title(":rainbow[Chat with AI]")
 
 API_KEY = st.secrets.get("AI_API_KEY")
 
+if not API_KEY:
+    st.warning("AI_API_KEY is not configured in secrets.")
+    st.stop()
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
     
@@ -22,5 +26,5 @@ if prompt:
         messages=[{"role": "user","content": prompt}]
     )
     reply = completion.choices[0].message.content
-    st.session_state.messages.append({"role": "user","content": reply})
+    st.session_state.messages.append({"role": "assistant","content": reply})
     st.chat_message("assistant").write(reply)

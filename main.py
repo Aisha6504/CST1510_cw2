@@ -1,6 +1,6 @@
 import streamlit as st
 import bcrypt
-from app_model.db import connect_db
+from app_model.db import connect_db,create_tables
 from app_model.records import load_csv,get_data_as_dataframe,CovidData
 from app_model.users import register_user,login_user
 
@@ -8,6 +8,7 @@ from app_model.users import register_user,login_user
 st.set_page_config(page_title="User Authentication",page_icon=":key",layout="wide")
 
 conn = connect_db()
+create_tables(conn)
 
 
 
