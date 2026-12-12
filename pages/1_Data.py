@@ -1,4 +1,5 @@
 import streamlit as st
+from pathlib import Path
 from app_model.db import connect_db,create_tables
 from app_model.records import (
     load_csv,
@@ -26,7 +27,16 @@ def require_login():
 
 require_login()
 st.title("Protected Dashboard")
-df = covid_data.get_data()
+raw_csv_path = Path(__file__).resolve().parent.parent / "DATA" / "raw.csv"
+try:
+    df = covid_data.get_data()
+except Exception:
+    if raw_csv_path.exists():
+        load_csv(conn, raw_csv_path)
+        df = covid_data.get_data()
+    else:
+        st.error("No `records` table or `DATA/raw.csv` found. Run your data loader first.")
+        st.stop()
 # removing null values
 df =  get_data_as_dataframe(conn).dropna(subset=["continent"])
 # sidebar filter continent
