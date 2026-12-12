@@ -1,10 +1,8 @@
 from pathlib import Path
 import bcrypt
 import sqlite3
-
-USERS_FILE = Path(__file__).parent / "DATA" / "users.txt"
-DB_PATH = Path(__file__).parent / "DATA" / "app.db"
-
+DB_PATH = Path(__file__).resolve().parent.parent / "DATA" / "app.db"
+from app_model.db import connect_db
 
 def generate_hash(password):
     """Turn a password into a bcrypt hash."""
@@ -20,11 +18,6 @@ def is_valid_hash(password, hashed):
         password.encode("utf-8"),
         hashed.encode("utf-8")
     )
-
-
-def connect_db():
-    conn = sqlite3.connect(DB_PATH)
-    return conn
 
 
 def add_user_to_db(conn, username, password_hash):
@@ -46,19 +39,6 @@ def get_user_by_username(conn, username):
     return cursor.fetchone()
 
 
-def user_exists(username, path=USERS_FILE):
-    if not path.exists():
-        return False
-
-    with open(path, "r") as file:
-        for line in file:
-            user, _ = line.strip().split(",")
-            if user == username:
-                return True
-
-    return False
-
-
 def password_meets_requirements(password):
     """Password must be more than 8 characters and contain a special character."""
     special_characters = "!@#$%^&*()-_=+[]{}|;:',.<>?/\\"
@@ -76,9 +56,12 @@ def password_meets_requirements(password):
 def register_user(conn, username, password):
     username = username.strip()
 
-    if user_exists(username):
+    if not username:
+        return False, "Username cannot be empty."
+    #if user_exists(username):
+        #return False, "That username is already taken."
+    if get_user_by_username(conn, username) is not None:
         return False, "That username is already taken."
-
     if not password_meets_requirements(password):
         return False, (
             "Password must be longer than 8 characters "
@@ -88,13 +71,8 @@ def register_user(conn, username, password):
     password_hash = generate_hash(password)
 
     add_user_to_db(conn, username, password_hash)
+    return True, "Registered successfully."
 
-    USERS_FILE.parent.mkdir(exist_ok=True)
-
-    with open(USERS_FILE, "a") as file:
-        file.write(f"{username},{password_hash}\n")
-
-    return True, f"User {username} registered successfully."
 
 
 def login_user(conn, username, password):
@@ -113,13 +91,4 @@ def login_user(conn, username, password):
     return False, "Wrong username or password"
 
 
-if __name__ == "__main__":
-    conn = connect_db()
 
-    user = get_user_by_username(conn, "Anna29")
-
-    if user:
-        user_id, user_name, password_hash = user
-        print(user_id, user_name, password_hash)
-    else:
-        print("User not found")
