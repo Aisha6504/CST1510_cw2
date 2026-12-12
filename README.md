@@ -1,69 +1,32 @@
-# CST1510_cw2
-# COVID-19 Data Management and Analysis Application
-
-## Project Overview
-
-This project was developed as part of the CST1510 coursework at Middlesex University.
-
-It is a Python-based application designed to manage, store, retrieve and explore COVID-19 data through an interactive Streamlit interface.
-
-The application combines database management, user authentication, data processing and AI integration.
-
-## Key Features
-
-- **User Registration and Login:** Allows users to register and log in.
-- **Password Security:** Uses bcrypt to hash passwords.
-- **SQLite Database:** Stores user information and COVID-19 records.
-- **Data Management:** Loads CSV data into SQLite and retrieves records using pandas.
-- **Interactive Dashboard:** Displays COVID-19 records using Streamlit.
-- **Object-Oriented Programming:** Implements a CovidData class for database-related operations.
-- **API Integration:** Retrieves external data using HTTP requests.
-- **Exception Handling:** Handles API request errors.
-- **AI Chatbot:** Integrates Groq for AI-powered conversations.
-
-## Technologies Used
-
-- Python
-- Streamlit
-- pandas
-- SQLite
-- bcrypt
-- Requests
-- Groq API
-
-## Project Structure
-
-- `main.py` - User registration and login interface.
-- `app_model/db.py` - SQLite database connection.
-- `app_model/users.py` - User authentication and password hashing.
-- `app_model/records.py` - CSV loading, data retrieval and CovidData class.
-- `app_model/load_data.py` - Data-loading functionality.
-- `pages/1_Data.py` - COVID-19 data dashboard.
-- `DATA/` - Dataset and database storage.
-
-## Running the Application
-
-1. Download or clone the repository.
-2. Open the project folder in VS Code.
-3. Create and activate a Python virtual environment.
-4. Install the required Python dependencies.
-5. Configure any required API credentials securely.
-6. Run the application:
-
-    streamlit run main.py
-
-## Security
-
-The application uses bcrypt for password hashing and SQLite for database storage.
-
-API credentials should be stored securely and must not be uploaded to GitHub.
-
-## Academic Information
+# COVID-19 Data Management and Analysis Application (CST1510 CW2)
 
 **Module:** CST1510  
 **University:** Middlesex University  
 **Student:** Aisha Ahmed
 
-## Project Purpose
+## Overview
 
-This project demonstrates practical Python programming skills, including database connectivity, data processing, object-oriented programming, user authentication, exception handling and application development using Streamlit.
+A Python and Streamlit web application for ingesting, storing, managing, and exploring country-level COVID-19 data. The application provides user registration and login with `bcrypt` password hashing, an SQLite database with full CRUD operations, an interactive protected dashboard, automated tests, and a Groq-powered AI chat assistant.
+
+## Project Structure
+
+```text
+CST1510_CW2/
+├── main.py                         # Entry point: user registration and login page
+├── fetch_data.py                   # Fetches and cleans COVID-19 data from disease.sh into DATA/raw.csv
+├── load_data.py                    # Data-loading helper script
+├── requirements.txt                # Python package dependencies
+├── .gitignore                      # Excludes virtual environments, caches, and secrets
+├── app_model/
+│   ├── db.py                       # SQLite connection and table initialization
+│   ├── schema.py                   # Users table schema helper
+│   ├── users.py                    # Password validation, bcrypt hashing, registration, and login
+│   └── records.py                  # CSV loading, CRUD queries, and CovidData class
+├── pages/
+│   ├── 1_Data.py                   # Protected dashboard: filters, metrics, charts, table, and CRUD forms
+│   └── 2_CHAT_AI.py                # AI assistant chat interface using Groq
+├── tests/
+│   └── test_auth_and_records.py    # Automated pytest suite (8 tests)
+└── DATA/
+    ├── raw.csv                     # Cleaned external dataset
+    └── app.db                      # SQLite database
