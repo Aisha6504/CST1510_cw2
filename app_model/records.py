@@ -16,6 +16,46 @@ def get_data_as_dataframe(conn):
 
     df = pd.read_sql_query(query,conn)
     return df
+
+def create_record(conn, country, continent, cases, deaths, population):
+    """Insert a single country record into the records table."""
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        INSERT INTO records (country, continent, cases, deaths, population)
+        VALUES (?, ?, ?, ?, ?)
+        """,
+        (country, continent, cases, deaths, population),
+    )
+    conn.commit()
+    return cursor.lastrowid
+
+
+def update_record_cases(conn, country, cases, deaths):
+    """Update cases and deaths for a matching country record."""
+    cursor = conn.cursor()
+    cursor.execute(
+        """
+        UPDATE records
+        SET cases = ?, deaths = ?
+        WHERE country = ?
+        """,
+        (cases, deaths, country),
+    )
+    conn.commit()
+    return cursor.rowcount
+
+
+def delete_record_by_country(conn, country):
+    """Delete a record matching the specified country."""
+    cursor = conn.cursor()
+    cursor.execute(
+        "DELETE FROM records WHERE country = ?",
+        (country,),
+    )
+    conn.commit()
+    return cursor.rowcount
+
 #____class------
 class CovidData:
     def __init__(self, conn):
