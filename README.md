@@ -9,7 +9,7 @@
 
 [Live App](https://aisha-cst1510-cw2.streamlit.app/) · [Demo Video](https://link-to-video)
 
-<img src="docs/screenshot-dashboard.png" alt="Dashboard screenshot" width="800">
+<img src="docs/working.data.local.png" alt="COVID-19 Data Dashboard" width="800">
 
 </div>
 
