@@ -21,6 +21,9 @@
 !tests/
 !tests/*.py
 
+!docs/
+!docs/*.png
+
 !.streamlit/
 !.streamlit/secrets.toml.example
 
@@ -31,3 +34,8 @@ __pycache__/
 .streamlit/secrets.toml
 DATA/users.txt
 .DS_Store
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
